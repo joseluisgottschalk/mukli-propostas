@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mukli Alfajores · Proposta de site e loja online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE    proposta comercial para o dono da marca: calorosa, direta, com números
+   IDEA     uma caixa de presente Mukli: fundo chocolate, papel creme, faixa caramelo
+   PICTURE  as próprias telas propostas, vivas em prévia (desktop, celular, checkout)
+   COLOUR   chocolate #2a160e, creme #fffaf4, caramelo #c8873a, vermelho da embalagem #b5121b só em selos
+   TYPE     DM Serif Display nos títulos, Figtree no texto
+   LAYOUT   abertura chocolate com as 3 telas; depois faixas alternadas creme/areia, uma por assunto */
+:root{--choc:#2a160e;--choc2:#3d2216;--car:#c8873a;--car2:#e7b77c;--red:#b5121b;--green:#1d6b3f;--cream:#fffaf4;--sand:#f3e7d8;--line:#eadfd2;--muted:#6b4f3a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--cream);color:var(--choc);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:#8a4b14}
+h1,h2,.serif{font-family:'DM Serif Display',Georgia,serif;font-weight:400}
+h1{font-size:clamp(38px,5.6vw,72px);line-height:1.02;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,3.8vw,48px);line-height:1.05;margin:0 0 12px;text-wrap:balance}
+h3{font-size:20px;line-height:1.25;margin:0}
+.w{width:min(1240px,100% - 32px);margin-inline:auto}
+.lead{font-size:19px;max-width:66ch;margin:0}
+.muted{color:var(--muted)}
+:focus-visible{outline:2px solid var(--car);outline-offset:2px}
+nav.top{position:sticky;top:0;z-index:20;background:rgba(42,22,14,.96);backdrop-filter:blur(6px)}
+nav.top .w{display:flex;align-items:center;gap:20px;height:56px;overflow-x:auto;scrollbar-width:none}
+
+nav.top a{color:#f1e3d3;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;flex:none}
+nav.top a:hover{color:var(--car2)}
+.open{background:var(--choc);color:#f6ead9;padding:56px 0 64px}
+.open .eb{color:var(--car2);font-weight:600;margin:0 0 14px}
+.open .lead{color:#f1e3d3;margin-top:18px}
+.stage{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:28px;align-items:end}
+.frame{position:relative;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.frame .bar{height:30px;background:#efe6da;display:flex;align-items:center;gap:6px;padding:0 12px}
+.frame .bar i{width:10px;height:10px;border-radius:50%;background:#d8c7b3}
+.frame .bar span{margin-left:10px;font-size:12px;color:#8a7a6c;background:#fff;border-radius:6px;padding:2px 10px}
+.view{position:relative;overflow:hidden;background:var(--cream)}
+.view iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;pointer-events:none}
+.view a{position:absolute;inset:0}
+.desk{aspect-ratio:16/10}
+.desk iframe{width:1440px;height:900px}
+.phone{border-radius:34px;padding:10px;background:#120905;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.phone .view{border-radius:26px;aspect-ratio:390/780}
+.phone iframe{width:390px;height:780px}
+.cap{margin:10px 0 0;font-size:14px;color:#c9b39c;text-align:center}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:40px}
+.figs div{border-top:2px solid #5a3a2a;padding-top:12px}
+.figs b{display:block;font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:34px;color:var(--car2);line-height:1.1}
+.figs span{font-size:15px;color:#e2d2bf}
+section{padding:72px 0}
+.alt{background:var(--sand)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:40px;align-items:start}
+.shot{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.shot+.shot{margin-top:14px}
+.shot figcaption{font-size:14px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line)}
+.find{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:14px}
+.find li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start}
+.find i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:15px;color:#fff;background:var(--red)}
+.find i.ok{background:var(--green)}
+.find p{margin:2px 0 0;color:var(--muted);font-size:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:28px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
+.card p{margin:8px 0 0;color:var(--muted);font-size:16px}
+.card .k{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--sand);margin-bottom:10px}
+.prop{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:28px}
+.prop .view{border-right:1px solid var(--line)}
+.prop .txt{padding:30px;display:flex;flex-direction:column;gap:12px}
+.prop .txt p{margin:0;color:var(--muted)}
+.prop ul{margin:0;padding-left:20px;color:#4a3426;font-size:16px}
+.prop li{margin:4px 0}
+.prop.ph{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.prop.ph .side{background:var(--choc);display:grid;place-items:center;padding:28px}
+.prop.ph .phone{width:min(260px,100%)}
+.tag{align-self:flex-start;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--choc);color:#fff}
+.btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:999px;background:var(--choc);color:#fff;text-decoration:none;font-weight:700;font-size:15px;align-self:flex-start;margin-top:auto}
+.btn:hover{background:#4a2a1c}
+.ba{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:28px}
+.cmp{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#ddd;user-select:none;touch-action:pan-y}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .after{clip-path:inset(0 0 0 50%)}
+.cmp .ln{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.4);pointer-events:none}
+.cmp .ln::after{content:"";position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a160e' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center/20px no-repeat}
+.cmp span{position:absolute;bottom:10px;font-size:13px;font-weight:700;background:rgba(30,14,8,.7);color:#fff;padding:4px 10px;border-radius:6px;pointer-events:none}
+.cmp .l{left:10px}.cmp .r{right:10px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:32px;border-radius:18px;overflow:hidden}
+.phase{padding:28px 26px 30px;color:#f6ead9}
+.phase:nth-child(1){background:var(--choc2)}.phase:nth-child(2){background:var(--choc)}.phase:nth-child(3){background:#1e0e08}
+.phase .n{font-family:'DM Serif Display',Georgia,serif;font-size:56px;line-height:1;color:var(--car2)}
+.phase h3{color:#fff;margin:8px 0 4px;font-size:22px}
+.phase .s{color:var(--car2);font-weight:600;font-size:15px;margin:0 0 12px}
+.phase ul{margin:0;padding-left:18px;font-size:16px}
+.phase li{margin:5px 0}
+.need{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:28px}
+.need div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.need b{display:block;margin-bottom:4px}
+.need p{margin:0;color:var(--muted);font-size:16px}
+.end{background:var(--choc);color:#f6ead9;text-align:left}
+.end h2{color:#fff}
+.end a.btn{background:var(--car);color:var(--choc);margin-top:20px}
+.end a.btn:hover{background:var(--car2)}
+footer{background:#1e0e08;color:#b9a48f;font-size:14px;padding:22px 0}
+@media(max-width:900px){.stage{grid-template-columns:1fr}.stage .ph-col{display:none}.prop,.prop.ph{grid-template-columns:1fr}.prop .view{border-right:0;border-bottom:1px solid var(--line)}.prop.ph .side{order:-1}.phases{grid-template-columns:1fr}}
+@media(max-width:600px){section{padding:48px 0}.open{padding:40px 0 48px}.lead{font-size:17px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="Seções"><div class="w">
+<a href="#" class="serif" style="font-size:24px;color:#fff">Mukli</a>
+<a href="#hoje">Como está hoje</a><a href="#oportunidade">Oportunidade</a><a href="#telas">As telas</a><a href="#fotos">Fotos</a><a href="#plano">Plano</a><a href="#proximos">Próximos passos</a>
+</div></nav>
+
+<header class="open">
+<div class="w">
+<p class="eb">Mukli Alfajores · Proposta de site e loja online · dezembro de 2026</p>
+<h1>O alfajor que o turista prova em Gramado, comprado de novo em casa</h1>
+<p class="lead">Hoje quem conhece a Mukli numa das lojas ou pelo Instagram não tem onde comprar pela internet. A proposta é um site novo com loja online, pensado primeiro para o celular, usando as fotos e a história que a marca já tem.</p>
+<div class="stage">
+<div>
+<div class="frame"><div class="bar"><i></i><i></i><i></i><span>mukli.com.br</span></div>
+<div class="view desk" data-w="1440"><iframe src="layouts/home.html" title="Prévia da nova home" tabindex="-1" scrolling="no" loading="lazy"></iframe><a href="layouts/home.html" aria-label="Abrir a nova home"></a></div></div>
+<p class="cap">Nova home no computador. Clique para navegar.</p>
+</div>
+<div class="ph-col">
+<div class="phone"><div class="view" data-w="390"><iframe src="layouts/home.html" title="Prévia da home no celular" tabindex="-1" scrolling="no" loading="lazy"></iframe><a href="layouts/home.html" aria-label="Abrir a home no celular"></a></div></div>
+<p class="cap">A mesma página no celular</p>
+</div>
+</div>
+<div class="figs">
+<div><b>33 mil</b><span>seguidores no Instagram, perfil ativo</span></div>
+<div><b>+200</b><span>pontos de venda em 131 cidades</span></div>
+<div><b>2 lojas</b><span>em Gramado e Nova Petrópolis, abertas todos os dias</span></div>
+<div><b>0</b><span>canais de venda pela internet hoje</span></div>
+</div>
+</div>
+</header>
+
+<section id="hoje"><div class="w two">
+<div>
+<h2>Como está hoje</h2>
+<p class="lead muted">O site atual apresenta bem a marca, mas não vende e passa pouca informação. Analisamos o site, o Instagram e o Linktree.</p>
+<ul class="find">
+<li><i aria-hidden="true">!</i><div><b>Ninguém consegue comprar pela internet</b><p>Não há preços nem catálogo. O único caminho é o WhatsApp, e o Linktree também não tem link de compra.</p></div></li>
+<li><i aria-hidden="true">!</i><div><b>Produtos sem nome, descrição ou preço</b><p>A página inicial mostra 8 fotos lindas de produtos, mas que não levam a lugar nenhum.</p></div></li>
+<li><i aria-hidden="true">!</i><div><b>Pouco encontrável no Google</b><p>O site fica em mukli.com.br/site/, as descrições das páginas saem cortadas e a página de revenda tem o endereço "contato-clone".</p></div></li>
+<li><i aria-hidden="true">!</i><div><b>Rodapé vazio e fotos das lojas fracas</b><p>Sem CNPJ, endereço, redes ou WhatsApp no rodapé. As fotos das lojas vieram do WhatsApp.</p></div></li>
+<li><i class="ok" aria-hidden="true">✓</i><div><b>O que já funciona e vamos manter</b><p>As fotos de produto ambientadas, a história da família uruguaia, o mapa de revendedores e um Instagram forte.</p></div></li>
+</ul>
+</div>
+<div>
+<figure class="shot" style="margin:0"><img src="img/hoje-home.jpg" alt="Página inicial atual do site da Mukli" loading="lazy"><figcaption>Página inicial atual: uma imagem de abertura, sem chamada para comprar.</figcaption></figure>
+<figure class="shot" style="margin:14px 0 0"><img src="img/hoje-produtos.jpg" alt="Seção de produtos do site atual, só com fotos" loading="lazy"><figcaption>"Principais Produtos": fotos sem nome, preço ou link.</figcaption></figure>
+</div>
+</div></section>
+
+<section id="oportunidade" class="alt"><div class="w">
+<h2>Por que vale a pena vender online</h2>
+<p class="lead muted">O público já existe e já gosta do produto. Falta só um lugar para ele comprar.</p>
+<div class="cards">
+<div class="card"><span class="k">Público pronto</span><h3>Turistas que voltam para casa</h3><p>Quem prova em Gramado ou Nova Petrópolis mora em outros estados. Com um QR code no balcão e na embalagem, a compra seguinte vem pelo site.</p></div>
+<div class="card"><span class="k">Produto certo</span><h3>Aguenta bem o envio</h3><p>Alfajores, drágeas, barras e chocolate quente são embalados e já viajam para mais de 200 pontos de venda.</p></div>
+<div class="card"><span class="k">Datas fortes</span><h3>Natal, Páscoa e empresas</h3><p>Kits e caixas para presente aumentam o valor de cada pedido e cabem bem nos presentes corporativos.</p></div>
+</div>
+<h3 style="margin-top:40px">Os cuidados que a proposta já resolve</h3>
+<div class="cards" style="margin-top:16px">
+<div class="card"><span class="k">Frete</span><p style="margin-top:0">Frete grátis a partir de um valor mínimo e kits, para o frete não pesar num item barato. Retirada grátis nas lojas.</p></div>
+<div class="card"><span class="k">Calor</span><p style="margin-top:0">De dezembro a março, os chocolates seguem em embalagem térmica, e o checkout avisa o cliente.</p></div>
+<div class="card"><span class="k">Revendedores</span><p style="margin-top:0">O site vende a preço de varejo, sem competir com os parceiros, e o mapa de revendedores continua em destaque.</p></div>
+<div class="card"><span class="k">Operação</span><p style="margin-top:0">Alguém da equipe precisa separar e despachar os pedidos todos os dias. Isso precisa ser combinado antes de abrir a loja.</p></div>
+</div>
+</div></section>
+
+<section id="telas"><div class="w">
+<h2>As telas propostas</h2>
+<p class="lead muted">As três telas funcionam de verdade: dá para filtrar produtos, adicionar ao carrinho e seguir o checkout até a confirmação. Os preços são ilustrativos.</p>
+
+<article class="prop">
+<div class="view desk" data-w="1440"><iframe src="layouts/home.html" title="Prévia: nova home" tabindex="-1" scrolling="no" loading="lazy"></iframe><a href="layouts/home.html" aria-label="Abrir a nova home"></a></div>
+<div class="txt">
+<span class="tag">Tela 1</span>
+<h3>Nova home com loja online</h3>
+<p>Abertura com chamada clara, produtos com nome e preço, e tudo que o cliente procura numa página só.</p>
+<ul><li>"Comprar online" e "Visitar uma loja" logo na abertura</li><li>Produtos com filtro por categoria, busca e botão Adicionar</li><li>Kits e presentes corporativos, história, lojas com horário e mapa</li><li>Formulário de revenda que chega no WhatsApp do comercial já preenchido</li><li>Rodapé completo e botão de WhatsApp sempre à mão</li></ul>
+<a class="btn" href="layouts/home.html">Abrir a home</a>
+</div>
+</article>
+
+<article class="prop ph">
+<div class="side"><div class="phone"><div class="view" data-w="390"><iframe src="layouts/home.html" title="Prévia: home no celular" tabindex="-1" scrolling="no" loading="lazy"></iframe><a href="layouts/home.html" aria-label="Abrir a home no celular"></a></div></div></div>
+<div class="txt">
+<span class="tag">Tela 2</span>
+<h3>A mesma home no celular</h3>
+<p>A maior parte das visitas vem do Instagram, ou seja, do celular. A página se reorganiza sozinha para a tela pequena.</p>
+<ul><li>Menu em gaveta e logo centralizado</li><li>Categorias que deslizam para o lado</li><li>Produtos em 2 colunas, com o "+" para adicionar</li><li>Barra fixa embaixo com WhatsApp e "Ver carrinho"</li></ul>
+<p style="font-size:15px">Para ver no seu celular, abra o endereço desta apresentação no telefone.</p>
+<a class="btn" href="layouts/home.html">Abrir a home</a>
+</div>
+</article>
+
+<article class="prop">
+<div class="view desk" data-w="1440"><iframe src="layouts/checkout.html" title="Prévia: carrinho e checkout" tabindex="-1" scrolling="no" loading="lazy"></iframe><a href="layouts/checkout.html" aria-label="Abrir o checkout"></a></div>
+<div class="txt">
+<span class="tag">Tela 3</span>
+<h3>Carrinho e checkout em 4 etapas</h3>
+<p>Carrinho, entrega, pagamento e confirmação, com o resumo do pedido sempre visível.</p>
+<ul><li>Barra que mostra quanto falta para o frete grátis</li><li>Embalagem para presente com cartão escrito à mão</li><li>PAC, SEDEX ou retirada grátis em Gramado e Nova Petrópolis</li><li>PIX com desconto, cartão em 3x sem juros e boleto</li><li>Confirmação com QR code do PIX e acompanhamento do pedido</li></ul>
+<a class="btn" href="layouts/checkout.html">Abrir o checkout</a>
+</div>
+</article>
+</div></section>
+
+<section id="fotos" class="alt"><div class="w">
+<h2>Mesmas fotos, mais cuidado</h2>
+<p class="lead muted">Usamos as fotos que a Mukli já tem. As de produto ficaram todas no mesmo formato, com o produto centralizado. As das lojas, que vieram do WhatsApp, ganharam recorte, contraste e cor. Arraste para comparar.</p>
+<div class="ba">
+<div class="cmp"><img src="img/antes/loja-gramado.jpg" alt="Foto da loja de Gramado antes do tratamento"><img class="after" src="img/loja-gramado.jpg" alt="Foto da loja de Gramado depois do tratamento"><div class="ln"></div><span class="l">Antes</span><span class="r">Depois</span><input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois, loja de Gramado"></div>
+<div class="cmp"><img src="img/antes/loja-fabrica.jpg" alt="Foto da loja de fábrica antes do tratamento"><img class="after" src="img/loja-fabrica.jpg" alt="Foto da loja de fábrica depois do tratamento"><div class="ln"></div><span class="l">Antes</span><span class="r">Depois</span><input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois, loja de fábrica"></div>
+</div>
+<p class="muted" style="margin:18px 0 0;font-size:16px">Na abertura, tiramos o texto que vinha gravado dentro da imagem atual. Assim o título vira texto de verdade, que o Google lê e que se ajusta ao celular.</p>
+</div></section>
+
+<section id="plano"><div class="w">
+<h2>Plano em 3 fases</h2>
+<p class="lead muted">Cada fase entrega algo que funciona sozinho. A Mukli decide o ritmo.</p>
+<div class="phases">
+<div class="phase"><div class="n">1</div><h3>Site novo</h3><p class="s">Com o que a Mukli já tem</p><ul><li>Site na raiz de mukli.com.br, com endereços e descrições corrigidos para o Google</li><li>Nova home, lojas, história e rodapé completo</li><li>Formulário de revenda e página de presentes corporativos</li><li>Fotos tratadas e mais leves</li></ul></div>
+<div class="phase"><div class="n">2</div><h3>Loja online</h3><p class="s">Carrinho, frete e pagamento</p><ul><li>WooCommerce no próprio WordPress atual (ou Nuvemshop, se a equipe preferir cuidar sozinha)</li><li>15 a 30 produtos e kits, PIX e cartão, frete pelo Melhor Envio</li><li>Catálogo no Instagram para marcar produtos nos posts</li><li>QR code nas lojas e embalagens: "compre de novo em casa"</li></ul></div>
+<div class="phase"><div class="n">3</div><h3>Portal do revendedor</h3><p class="s">Opcional</p><ul><li>Área com login para os revendedores</li><li>Preço de atacado e pedido mínimo próprios</li><li>Pedidos sem troca de mensagens no WhatsApp</li></ul></div>
+</div>
+</div></section>
+
+<section id="proximos" class="alt"><div class="w">
+<h2>O que precisamos da Mukli</h2>
+<p class="lead muted">Com estas definições, as telas viram o site de verdade.</p>
+<div class="need">
+<div><b>Preços e produtos</b><p>Lista de produtos para a loja, com preço de varejo, peso e foto.</p></div>
+<div><b>Frete e kits</b><p>Valor mínimo para frete grátis e quais kits ou caixas a Mukli quer oferecer.</p></div>
+<div><b>Quem despacha os pedidos</b><p>Uma pessoa responsável por separar, embalar e postar, e de onde os pedidos saem.</p></div>
+<div><b>Dados da empresa</b><p>CNPJ para o rodapé e para a loja, e as contas para receber PIX e cartão.</p></div>
+<div><b>Logo em arquivo</b><p>O logo em vetor (SVG, AI ou PDF) para aparecer nítido em qualquer tamanho.</p></div>
+<div><b>Plataforma</b><p>WooCommerce, aproveitando o site atual, ou Nuvemshop, mais simples de operar sozinho.</p></div>
+</div>
+</div></section>
+
+<section class="end"><div class="w">
+<h2>Vamos levar a Serra Gaúcha para mais casas?</h2>
+<p class="lead" style="color:#f1e3d3">Navegue pelas telas com calma. Os textos, cores e produtos podem ser ajustados antes de começar.</p>
+<a class="btn" href="layouts/home.html">Ver a nova home</a>
+</div></section>
+
+<footer><div class="w">Proposta para Mukli Alfajores · Telas de demonstração, com preços e fretes ilustrativos. Fotos: acervo da Mukli.</div></footer>
+
+<script>
+{
+  const fit = () => document.querySelectorAll('.view[data-w]').forEach(v => {
+    const f = v.querySelector('iframe'), w = +v.dataset.w, s = v.clientWidth / w;
+    f.style.transform = `scale(${s})`; f.style.height = (v.clientHeight / s) + 'px';
+  });
+  const ro = new ResizeObserver(fit); document.querySelectorAll('.view[data-w]').forEach(v => ro.observe(v));
+  document.querySelectorAll('.cmp').forEach(c => {
+    const i = c.querySelector('input'), a = c.querySelector('.after'), l = c.querySelector('.ln');
+    i.addEventListener('input', () => { a.style.clipPath = `inset(0 0 0 ${i.value}%)`; l.style.left = i.value + '%'; });
+  });
+}
+</script>
+</body>
+</html>

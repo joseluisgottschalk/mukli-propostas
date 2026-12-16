@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mukli Alfajores · Proposta de carrinho e checkout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--choc:#2a160e;--car:#c8873a;--green:#1d6b3f;--cream:#fffaf4;--sand:#f3e7d8;--line:#eadfd2;--edge:#cdb9a4;--muted:#6b4f3a;--link:#8a4b14}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--choc);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link)}
+h1{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:40px;line-height:1.05;margin:0 0 20px}
+h2{font-size:19px;margin:28px 0 12px}
+:focus-visible{outline:2px solid var(--car);outline-offset:2px}
+.w{max-width:1180px;margin:0 auto;padding-inline:max(4vw,16px)}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.safe{margin:0;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--green)}
+.steps{list-style:none;margin:0 auto;padding-block:4px 14px;display:flex;gap:8px;align-items:center}
+.steps li{display:flex;align-items:center;gap:8px;flex:1 1 0}
+.steps li:last-child{flex:none}
+.steps button{display:flex;align-items:center;gap:8px;border:0;background:transparent;padding:0;font:inherit;color:var(--choc);cursor:default}
+.steps button:not(:disabled){cursor:pointer}
+.dot{flex:none;width:30px;height:30px;border-radius:999px;display:grid;place-items:center;font-size:14px;font-weight:700;border:1.5px solid var(--edge);color:#8a7a6c;background:#fff}
+.steps .done .dot{background:var(--green);border-color:var(--green);color:#fff}
+.steps .cur .dot{background:var(--choc);border-color:var(--choc);color:#fff}
+.steps .cur .sl{font-weight:700}
+.sl{font-size:15px;white-space:nowrap}
+.ln{flex:1;height:2px;background:#e3d2bd;min-width:12px}
+.steps .done .ln{background:var(--green)}
+.layout{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start;padding-block:32px 48px}
+main{flex:999 1 560px}
+aside{flex:1 1 340px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;position:sticky;top:16px}
+.in{width:100%;height:48px;padding:0 12px;border:1px solid var(--edge);border-radius:10px;font:inherit;font-size:16px;background:#fff;color:var(--choc)}
+.lb{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 16px}
+.g6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 16px}
+.s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:span 4}.sa{grid-column:1/-1}
+.free{background:var(--sand);border-radius:14px;padding:14px 16px;margin-bottom:20px}
+.free p{margin:0 0 8px;font-weight:600;font-size:15px}
+.track{height:8px;border-radius:999px;background:#e3d2bd;overflow:hidden}.track i{display:block;height:100%;background:var(--green);border-radius:999px;transition:width .3s}
+.items{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.it{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.it img{flex:none;width:84px;height:105px;object-fit:cover;border-radius:10px}
+.it .b{flex:1;display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:space-between}
+.it .n{flex:1 1 180px}
+.it .n b{display:block;font-size:17px;line-height:1.3}
+.it .n span{color:var(--muted);font-size:14px}
+.lnk{padding:0;height:32px;border:0;background:transparent;color:var(--link);font:inherit;font-size:14px;font-weight:600;text-decoration:underline;cursor:pointer}
+.qty{display:flex;align-items:center;border:1px solid var(--edge);border-radius:999px;background:#fff}
+.qty button{width:44px;height:44px;border:0;background:transparent;font-size:20px;color:var(--choc);cursor:pointer}
+.qty span{min-width:24px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.tot{min-width:88px;text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.opt{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:14px;cursor:pointer;background:#fff;border:2px solid var(--line)}
+.opt:has(input:checked){background:#fdf6ee;border-color:var(--choc)}
+.opt input{width:20px;height:20px;margin:0;accent-color:var(--choc);flex:none}
+.opt .t{flex:1}.opt .t span{color:var(--muted);font-size:15px}
+.opts{display:grid;gap:10px}
+.pill{white-space:nowrap;background:var(--green);color:#fff;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}
+.card{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+.warn{margin:16px 0 0;display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:#fdf1e3;border-radius:12px;font-size:15px}
+.nav{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.cta{height:54px;padding:0 30px;border-radius:999px;border:0;background:var(--choc);color:#fff;font:inherit;font-weight:700;font-size:17px;cursor:pointer}
+.cta:disabled{opacity:.4;cursor:not-allowed}
+.btn{display:inline-flex;align-items:center;height:52px;padding:0 24px;border-radius:999px;font-weight:700;text-decoration:none}
+.sum{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px}
+.sum li{display:flex;gap:10px;align-items:center;font-size:15px}
+.sum img{flex:none;width:44px;height:55px;object-fit:cover;border-radius:6px}
+.rows{display:flex;flex-direction:column;gap:8px;font-size:15px}
+.rows div{display:flex;justify-content:space-between;gap:12px}
+.rows span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.rows .g{color:var(--green)}
+.total{padding-top:10px;border-top:1px solid var(--line);align-items:baseline}
+.total span:first-child{font-weight:700;font-size:18px}.total span:last-child{font-weight:700;font-size:22px}
+.trust{list-style:none;margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;gap:8px;font-size:14px;color:#4d3627}
+.fine{margin:14px 0 0;font-size:13px;color:#8a7a6c}
+.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.tl li{border-top:4px solid #e3d2bd;padding-top:10px}.tl li:first-child{border-color:var(--car)}
+.tl span{color:var(--muted);font-size:14px}
+.empty{border:1px dashed var(--edge);border-radius:14px;padding:32px 20px;text-align:center;background:#fff}
+.bar{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:760px){
+.sl{display:none}.layout{padding-block:24px 32px}h1{font-size:34px}aside{position:static}
+.nav .cta{display:none}
+.bar{display:flex;position:sticky;bottom:0;z-index:10;background:#fff;border-top:1px solid var(--line);padding:10px 16px;align-items:center;gap:12px}
+.bar small{display:block;font-size:13px;color:var(--muted)}.bar b{font-size:18px;white-space:nowrap}
+.bar .cta{flex:1;height:52px;font-size:16px;padding:0 16px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="w top">
+<a href="home.html" aria-label="Voltar para a loja Mukli"><img src="../img/logo.png" alt="Mukli" style="height:40px;width:auto;display:block"></a>
+<p class="safe"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Compra segura</p>
+</div>
+<ol class="w steps" id="steps" aria-label="Etapas da compra"></ol>
+</header>
+
+<div class="w layout">
+<main id="main"></main>
+<aside aria-label="Resumo do pedido">
+<h2 style="margin:0 0 14px">Resumo do pedido</h2>
+<ul class="sum" id="sum"></ul>
+<form id="coupon" style="display:flex;gap:8px;margin-bottom:16px">
+<label class="sr" for="cupom">Cupom de desconto</label>
+<input class="in" id="cupom" placeholder="Cupom: PRIMEIRACOMPRA" style="flex:1" autocomplete="off">
+<button type="submit" id="cupomBtn" style="flex:none;height:48px;padding:0 16px;border-radius:10px;border:1.5px solid var(--choc);background:var(--choc);color:#fff;font:inherit;font-weight:700;cursor:pointer">Aplicar</button>
+</form>
+<p id="cupomMsg" class="fine" style="margin:-8px 0 12px" aria-live="polite"></p>
+<div class="rows" id="rows"></div>
+<p id="inst" style="margin:6px 0 0;text-align:right;color:var(--muted);font-size:14px"></p>
+<ul class="trust"><li>✓ Pagamento processado com segurança</li><li>✓ Troca garantida se o produto chegar danificado</li><li>✓ Enviado de Nova Petrópolis/RS</li></ul>
+<p class="fine">Valores ilustrativos da proposta. Preços e fretes reais a definir com a Mukli.</p>
+</aside>
+</div>
+<div class="bar" id="bar"><div><small>Total</small><b id="barTotal"></b></div><button type="button" class="cta" id="barNext"></button></div>
+
+<script src="../dados.js"></script>
+<script>
+{
+  const D = window.MUKLI, $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const P = Object.fromEntries(D.produtos.map(p => [p.id, p]));
+  const S = { step: 1, cart: Carrinho.ler(), gift: false, coupon: false, ship: 'pac', store: 'gramado', pay: 'pix', copied: false };
+  // dados digitados ficam guardados entre as etapas
+  const form = {};
+  const keep = () => document.querySelectorAll('#main [data-k]').forEach(i => form[i.dataset.k] = i.value);
+  const f = (k, d = '') => esc(form[k] ?? d);
+
+  const calc = () => {
+    const ids = Object.keys(S.cart).filter(id => P[id] && S.cart[id] > 0);
+    const count = ids.reduce((a, id) => a + S.cart[id], 0);
+    const sub = ids.reduce((a, id) => a + P[id].preco * S.cart[id], 0);
+    const off = S.coupon ? sub * D.cupom.pct / 100 : 0;
+    const net = sub - off;
+    const freeShip = net >= D.freteGratisAcima;
+    const ships = [
+      { id: 'pac', t: 'PAC', s: '6 a 9 dias úteis', p: freeShip ? 0 : 24.9 },
+      { id: 'sedex', t: 'SEDEX', s: '2 a 4 dias úteis', p: 39.9 },
+      { id: 'loja', t: 'Retirar na loja', s: 'Gramado ou Nova Petrópolis, pronto em 2 horas', p: 0 }
+    ];
+    const ship = ships.find(o => o.id === S.ship);
+    const shipCost = S.step >= 2 ? ship.p : 0;
+    const gift = S.gift ? D.embalagemPresente : 0;
+    const pixOff = S.pay === 'pix' && S.step >= 3 ? net * D.descontoPix / 100 : 0;
+    return { ids, count, sub, off, net, freeShip, ships, ship, shipCost, gift, pixOff, total: Math.max(0, net + gift + shipCost - pixOff) };
+  };
+
+  const labels = ['Carrinho', 'Entrega', 'Pagamento', 'Confirmação'];
+  const nexts = { 1: ['Continuar para entrega', 'Continuar'], 2: ['Continuar para pagamento', 'Ir para pagamento'], 3: ['Finalizar pedido', 'Finalizar pedido'] };
+
+  const viewCart = c => {
+    if (!c.count) return `<h1>Seu carrinho</h1><div class="empty"><p style="margin:0;font-weight:700;font-size:18px">Seu carrinho está vazio</p><p class="muted" style="margin:6px 0 16px;color:var(--muted)">Que tal começar por um alfajor?</p>
+<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn" style="background:var(--choc);color:#fff" href="home.html#loja">Ver produtos</a><button type="button" class="lnk" data-act="restore" style="height:52px">Restaurar exemplo</button></div></div>`;
+    const pct = Math.min(100, Math.round(c.net / D.freteGratisAcima * 100));
+    return `<h1 style="margin-bottom:6px">Seu carrinho</h1><p style="margin:0 0 20px;color:var(--muted)">${c.count} ${c.count === 1 ? 'item' : 'itens'} no carrinho</p>
+<div class="free"><p>${c.freeShip ? 'Você ganhou frete grátis no PAC!' : 'Faltam ' + brl(D.freteGratisAcima - c.net) + ' para frete grátis no PAC'}</p><div class="track"><i style="width:${pct}%"></i></div></div>
+<ul class="items">${c.ids.map(id => { const p = P[id], q = S.cart[id]; return `<li class="it"><img src="../img/${p.img}" alt="${esc(p.nome)}">
+<div class="b"><div class="n"><b>${esc(p.nome)}</b><span>${esc(p.info)} · ${brl(p.preco)} cada</span><br><button type="button" class="lnk" data-act="rm" data-id="${id}">Remover</button></div>
+<div style="display:flex;align-items:center;gap:16px"><div class="qty" role="group" aria-label="Quantidade de ${esc(p.nome)}"><button type="button" data-act="dec" data-id="${id}" aria-label="Diminuir">−</button><span>${q}</span><button type="button" data-act="inc" data-id="${id}" aria-label="Aumentar">+</button></div><span class="tot">${brl(p.preco * q)}</span></div></div></li>`; }).join('')}</ul>
+<label class="opt" style="margin-top:20px;align-items:flex-start"><input type="checkbox" data-act="gift" ${S.gift ? 'checked' : ''} style="margin-top:2px"><span class="t"><b>Embalar para presente</b> · ${brl(D.embalagemPresente)}<br><span>Caixa Mukli com laço e cartão escrito à mão.</span></span></label>`;
+  };
+
+  const viewShip = c => {
+    const pickup = S.ship === 'loja';
+    return `<h1>Identificação e entrega</h1><h2 style="margin-top:0">Seus dados</h2>
+<div class="g2"><div><label class="lb" for="e">E-mail</label><input class="in" id="e" type="email" data-k="email" value="${f('email')}" placeholder="ana.souza@exemplo.com" autocomplete="email"></div>
+<div><label class="lb" for="n">Nome completo</label><input class="in" id="n" data-k="nome" value="${f('nome')}" placeholder="Ana Souza" autocomplete="name"></div>
+<div><label class="lb" for="cpf">CPF</label><input class="in" id="cpf" data-k="cpf" value="${f('cpf')}" inputmode="numeric" placeholder="000.000.000-00"></div>
+<div><label class="lb" for="cel">Celular (WhatsApp)</label><input class="in" id="cel" type="tel" data-k="cel" value="${f('cel')}" placeholder="(11) 95555-0123" autocomplete="tel"></div></div>
+<h2>Como você quer receber?</h2><div class="opts" role="radiogroup" aria-label="Forma de entrega">${c.ships.map(o => `<label class="opt"><input type="radio" name="ship" data-act="ship" value="${o.id}" ${o.id === S.ship ? 'checked' : ''}><span class="t"><b>${o.t}</b><br><span>${o.s}</span></span><b style="white-space:nowrap;color:${o.p ? 'var(--choc)' : 'var(--green)'}">${o.p ? brl(o.p) : 'Grátis'}</b></label>`).join('')}</div>
+${pickup ? `<h2>Em qual loja?</h2><div class="g2" role="radiogroup" aria-label="Loja para retirada">${D.lojas.map(l => `<label class="opt" style="align-items:flex-start"><input type="radio" name="store" data-act="store" value="${l.id}" ${l.id === S.store ? 'checked' : ''} style="margin-top:2px"><span class="t"><b>${esc(l.nome)}</b><br><span>${esc(l.end)}<br>${esc(l.horario)}</span></span></label>`).join('')}</div>`
+    : `<h2>Endereço de entrega</h2><div class="g6">
+<div class="s2"><label class="lb" for="cep">CEP</label><input class="in" id="cep" data-k="cep" value="${f('cep')}" inputmode="numeric" placeholder="01310-100" autocomplete="postal-code"></div>
+<div class="s4" style="display:flex;align-items:flex-end"><p style="margin:0 0 12px;font-size:14px;color:var(--muted)">O endereço é preenchido pelo CEP.</p></div>
+<div class="sa"><label class="lb" for="rua">Rua</label><input class="in" id="rua" data-k="rua" value="${f('rua')}" placeholder="Avenida Paulista" autocomplete="address-line1"></div>
+<div class="s2"><label class="lb" for="num">Número</label><input class="in" id="num" data-k="num" value="${f('num')}" placeholder="1000"></div>
+<div class="s4"><label class="lb" for="comp">Complemento</label><input class="in" id="comp" data-k="comp" value="${f('comp')}" placeholder="Apto, bloco (opcional)"></div>
+<div class="s3"><label class="lb" for="bai">Bairro</label><input class="in" id="bai" data-k="bai" value="${f('bai')}" placeholder="Bela Vista"></div>
+<div class="s3"><label class="lb" for="cid">Cidade/UF</label><input class="in" id="cid" data-k="cid" value="${f('cid')}" placeholder="São Paulo/SP"></div></div>
+<p class="warn"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8a4b14" stroke-width="2" stroke-linecap="round" style="flex:none"><path d="M12 3v18M5 7l14 10M19 7L5 17"/></svg><span>De dezembro a março os chocolates seguem em <b>embalagem térmica</b>, sem custo extra.</span></p>`}`;
+  };
+
+  const viewPay = c => {
+    const opts = [['pix', 'PIX', 'Aprovação na hora', D.descontoPix + '% de desconto'], ['card', 'Cartão de crédito', 'Até ' + D.parcelasSemJuros + 'x sem juros', ''], ['boleto', 'Boleto bancário', 'Vence em 2 dias úteis', '']];
+    let box = '';
+    if (S.pay === 'pix') box = `<p style="margin:0;font-weight:700">Pague com PIX e economize ${brl(c.pixOff)}</p><p style="margin:6px 0 0;color:var(--muted)">Ao finalizar, mostramos o QR code e o código copia e cola. O pedido é confirmado assim que o pagamento cai, normalmente em segundos.</p>`;
+    if (S.pay === 'card') box = `<div class="g6"><div class="sa"><label class="lb" for="cc">Número do cartão</label><input class="in" id="cc" inputmode="numeric" placeholder="0000 0000 0000 0000" autocomplete="off"></div>
+<div class="sa"><label class="lb" for="ccn">Nome impresso no cartão</label><input class="in" id="ccn" placeholder="Como está no cartão" autocomplete="off"></div>
+<div class="s3"><label class="lb" for="ccv">Validade</label><input class="in" id="ccv" placeholder="MM/AA" autocomplete="off"></div>
+<div class="s3"><label class="lb" for="cvv">CVV</label><input class="in" id="cvv" inputmode="numeric" placeholder="123" autocomplete="off"></div>
+<div class="sa"><label class="lb" for="parc">Parcelas</label><select class="in" id="parc">${Array.from({ length: D.parcelasSemJuros }, (_, i) => i + 1).map(n => `<option>${n === 1 ? '1x de ' + brl(c.total) + ' à vista' : n + 'x de ' + brl(c.total / n) + ' sem juros'}</option>`).join('')}</select></div></div>
+<p class="fine">Na proposta os campos são só visuais: nenhum dado é enviado.</p>`;
+    if (S.pay === 'boleto') box = `<p style="margin:0;font-weight:700">Boleto bancário</p><p style="margin:6px 0 0;color:var(--muted)">Vence em 2 dias úteis. O pedido é separado depois da compensação, que leva até 3 dias úteis.</p>`;
+    return `<h1>Pagamento</h1><div class="opts" role="radiogroup" aria-label="Forma de pagamento">${opts.map(([id, t, s, b]) => `<label class="opt"><input type="radio" name="pay" data-act="pay" value="${id}" ${id === S.pay ? 'checked' : ''}><span class="t"><b>${t}</b><br><span>${s}</span></span>${b ? `<span class="pill">${b}</span>` : ''}</label>`).join('')}</div><div class="card">${box}</div>`;
+  };
+
+  let qr = '';
+  const qrPath = () => {
+    if (qr) return qr;
+    const N = 25; let s = 42; const on = [], rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+    const fin = (x, y) => { for (let i = 0; i < 7; i++) for (let j = 0; j < 7; j++) if (i % 6 === 0 || j % 6 === 0 || (i > 1 && i < 5 && j > 1 && j < 5)) on.push([x + i, y + j]); };
+    const inF = (x, y) => (x < 8 && y < 8) || (x > N - 9 && y < 8) || (x < 8 && y > N - 9);
+    fin(0, 0); fin(N - 7, 0); fin(0, N - 7);
+    for (let x = 0; x < N; x++) for (let y = 0; y < N; y++) if (!inF(x, y) && rnd() < .48) on.push([x, y]);
+    return qr = on.map(([x, y]) => `M${x} ${y}h1v1h-1z`).join('');
+  };
+
+  const viewDone = c => {
+    const pickup = S.ship === 'loja', loja = D.lojas.find(l => l.id === S.store);
+    const tl = [[S.pay === 'pix' ? 'Aguardando PIX' : 'Pagamento em análise', 'agora'], ['Separação', 'em até 1 dia útil'],
+      [pickup ? 'Pronto para retirar' : 'Enviado', pickup ? loja.nome : 'código de rastreio pelo WhatsApp'], [pickup ? 'Retirado' : 'Entregue', pickup ? 'traga o nº do pedido' : c.ship.s]];
+    const mail = form.email || 'ana.souza@exemplo.com';
+    return `<div style="display:flex;gap:16px;align-items:center;margin-bottom:20px"><span style="flex:none;width:56px;height:56px;border-radius:999px;background:var(--green);display:grid;place-items:center"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+<div><h1 style="margin:0;font-size:36px">Pedido nº 10482 recebido</h1><p style="margin:4px 0 0;color:var(--muted)">Enviamos a confirmação para ${esc(mail)} e para o seu WhatsApp.</p></div></div>
+${S.pay === 'pix' ? `<div class="card" style="margin-top:0;display:flex;flex-wrap:wrap;gap:20px;align-items:center"><svg role="img" aria-label="QR code do PIX (exemplo)" width="168" height="168" viewBox="-1 -1 27 27" shape-rendering="crispEdges" style="flex:none;background:#fff;outline:1px solid var(--line);border-radius:6px"><path d="${qrPath()}" fill="#2a160e"/></svg>
+<div style="flex:1 1 240px"><p style="margin:0;font-weight:700;font-size:18px">Pague ${brl(c.total)} com PIX</p><p style="margin:6px 0 14px;color:var(--muted)">Abra o app do seu banco, escolha PIX e leia o QR code, ou copie o código. Ele vale por 30 minutos.</p>
+<button type="button" class="cta" data-act="copy" style="height:48px;font-size:16px">${S.copied ? 'Código copiado' : 'Copiar código PIX'}</button><p class="fine">QR code ilustrativo: não é um PIX de verdade.</p></div></div>` : ''}
+<h2>Acompanhe seu pedido</h2><ol class="tl">${tl.map(([t, s]) => `<li><b style="display:block">${esc(t)}</b><span>${esc(s)}</span></li>`).join('')}</ol>
+<div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" style="background:var(--car);color:var(--choc)" href="home.html">Continuar comprando</a><a class="btn" style="border:1.5px solid var(--choc);color:var(--choc);font-weight:600" href="https://wa.me/${D.whatsSac}">Dúvidas? Fale no WhatsApp</a></div>
+<button type="button" class="lnk" data-act="restart" style="margin-top:16px">Reiniciar a demonstração</button>`;
+  };
+
+  const render = () => {
+    const c = calc();
+    $('steps').innerHTML = labels.map((l, i) => { const n = i + 1, cls = n < S.step ? 'done' : n === S.step ? 'cur' : ''; const can = n < S.step && S.step < 4;
+      return `<li class="${cls}"><button type="button" data-go="${n}" aria-label="Etapa ${n}: ${l}" ${can ? '' : 'disabled'} ${n === S.step ? 'aria-current="step"' : ''}><span class="dot">${n < S.step ? '✓' : n}</span><span class="sl">${l}</span></button>${n < 4 ? '<span class="ln" aria-hidden="true"></span>' : ''}</li>`; }).join('');
+    const views = { 1: viewCart, 2: viewShip, 3: viewPay, 4: viewDone };
+    const back = { 2: 'Voltar ao carrinho', 3: 'Voltar à entrega' };
+    const [lbl, short] = nexts[S.step] || ['', ''];
+    const full = S.step === 3 ? lbl + ' · ' + brl(c.total) : lbl;
+    $('main').innerHTML = views[S.step](c) + (S.step < 4 ? `<div class="nav">${S.step > 1 ? `<button type="button" class="lnk" data-act="back" style="height:44px;text-decoration:none">← ${back[S.step]}</button>` : '<a href="home.html#loja" style="font-weight:600">← Continuar comprando</a>'}<button type="button" class="cta" data-act="next" ${c.count ? '' : 'disabled'}>${full}</button></div>` : '');
+    $('sum').innerHTML = c.ids.map(id => `<li><img src="../img/${P[id].img}" alt=""><span style="flex:1">${esc(P[id].nome)} <span style="color:var(--muted)">× ${S.cart[id]}</span></span><span style="white-space:nowrap">${brl(P[id].preco * S.cart[id])}</span></li>`).join('') || '<li style="color:var(--muted)">Nenhum item.</li>';
+    const rows = [['Subtotal', brl(c.sub), '']];
+    if (S.coupon) rows.push([`Cupom ${D.cupom.codigo} (${D.cupom.pct}%)`, '− ' + brl(c.off), 'g']);
+    if (S.gift) rows.push(['Embalagem para presente', brl(c.gift), '']);
+    rows.push(['Frete', S.step < 2 ? 'na próxima etapa' : c.ship.p ? brl(c.ship.p) : 'Grátis', S.step >= 2 && !c.ship.p ? 'g' : '']);
+    if (c.pixOff) rows.push([`Desconto PIX (${D.descontoPix}%)`, '− ' + brl(c.pixOff), 'g']);
+    $('rows').innerHTML = rows.map(([a, b, k]) => `<div class="${k}"><span>${a}</span><span>${b}</span></div>`).join('') + `<div class="total"><span>Total</span><span>${brl(c.total)}</span></div>`;
+    $('inst').textContent = 'ou ' + D.parcelasSemJuros + 'x de ' + brl(c.total / D.parcelasSemJuros) + ' sem juros no cartão';
+    $('cupomBtn').textContent = S.coupon ? 'Remover' : 'Aplicar';
+    $('bar').style.visibility = S.step < 4 ? 'visible' : 'hidden';
+    $('barTotal').textContent = brl(c.total); $('barNext').textContent = short; $('barNext').disabled = !c.count;
+  };
+
+  const go = n => { keep(); S.step = n; S.copied = false; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  const next = () => { if (Carrinho.qtd(S.cart) && S.step < 4) go(S.step + 1); };
+  const setQ = (id, q) => { if (q <= 0) delete S.cart[id]; else S.cart[id] = q; Carrinho.salvar(S.cart); render(); };
+
+  $('main').addEventListener('click', e => {
+    const b = e.target.closest('[data-act]'); if (!b || b.tagName === 'INPUT') return;
+    const a = b.dataset.act, id = b.dataset.id;
+    if (a === 'inc') setQ(id, S.cart[id] + 1);
+    else if (a === 'dec') setQ(id, S.cart[id] - 1);
+    else if (a === 'rm') setQ(id, 0);
+    else if (a === 'restore') { S.cart = { ...Carrinho.exemplo }; Carrinho.salvar(S.cart); render(); }
+    else if (a === 'next') next();
+    else if (a === 'back') go(S.step - 1);
+    else if (a === 'copy') { S.copied = true; try { navigator.clipboard.writeText('00020126580014BR.GOV.BCB.PIX-EXEMPLO-MUKLI'); } catch (err) {} render(); }
+    else if (a === 'restart') { S.cart = { ...Carrinho.exemplo }; Carrinho.salvar(S.cart); Object.assign(S, { gift: false, coupon: false, ship: 'pac', pay: 'pix' }); go(1); }
+  });
+  $('main').addEventListener('change', e => {
+    const a = e.target.dataset.act;
+    if (a === 'gift') { S.gift = e.target.checked; render(); }
+    else if (a === 'ship' || a === 'store' || a === 'pay') { keep(); S[a] = e.target.value; render(); }
+  });
+  $('steps').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b && !b.disabled) go(+b.dataset.go); });
+  $('barNext').addEventListener('click', next);
+  $('coupon').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = $('cupom').value.trim().toUpperCase();
+    if (S.coupon) { S.coupon = false; $('cupomMsg').textContent = 'Cupom removido.'; }
+    else if (!v || v === D.cupom.codigo) { S.coupon = true; $('cupom').value = D.cupom.codigo; $('cupomMsg').textContent = 'Cupom aplicado.'; }
+    else $('cupomMsg').textContent = 'Cupom não encontrado. Experimente ' + D.cupom.codigo + '.';
+    render();
+  });
+  render();
+}
+</script>
+</body>
+</html>

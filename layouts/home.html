@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mukli Alfajores · Proposta de home com loja online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--choc:#2a160e;--choc2:#3d2216;--night:#1e0e08;--car:#c8873a;--car2:#e7b77c;--red:#b5121b;--cream:#fffaf4;--sand:#f3e7d8;--line:#eadfd2;--edge:#cdb9a4;--muted:#6b4f3a;--link:#8a4b14}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--choc);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--link)}
+h1,h2,.serif{font-family:'DM Serif Display',Georgia,serif;font-weight:400}
+h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;margin:0}
+.w{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 26px;border-radius:999px;font:inherit;font-weight:700;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.b-car{background:var(--car);color:var(--choc)}
+.b-choc{background:var(--choc);color:#fff}
+.b-ghost{border:1.5px solid currentColor;background:transparent}
+.muted{color:var(--muted)}
+:focus-visible{outline:2px solid var(--car);outline-offset:2px}
+.strip{background:var(--choc);color:#f3dcc0;font-size:14px;text-align:center;padding:8px 16px}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:24px;padding-block:12px}
+.hd nav{display:flex;gap:22px;font-weight:600;font-size:15px;flex-wrap:wrap}
+.hd nav a{color:var(--choc);text-decoration:none}.hd nav a:hover{color:var(--car)}
+.hd .r{margin-left:auto;display:flex;align-items:center;gap:8px}
+.search{display:flex;align-items:center;gap:8px;border:1px solid #d9cbbb;border-radius:999px;padding:0 14px;height:44px;background:var(--cream)}
+.search input{border:0;background:transparent;font:inherit;font-size:16px;width:150px;outline:none;color:var(--choc)}
+.ic{position:relative;width:44px;height:44px;border-radius:999px;border:1px solid #d9cbbb;background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--choc)}
+.badge{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--red);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.burger{display:none}
+.drawer{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(42,22,14,.12);padding:8px 16px 16px;flex-direction:column}
+.drawer a{padding:12px 4px;font-weight:600;text-decoration:none;color:var(--choc);border-bottom:1px solid #f0e6da}
+.drawer.open{display:flex}
+.hero{position:relative;min-height:600px;display:flex;align-items:flex-end;background:var(--choc)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.hero .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(30,14,8,.92) 0%,rgba(30,14,8,.72) 38%,rgba(30,14,8,.05) 70%)}
+.hero .w{position:relative;width:100%;padding-block:72px 56px}
+.hero .t{max-width:560px;color:#fff}
+.hero .eb{margin:0 0 14px;color:var(--car2);font-weight:600;font-size:17px}
+.hero h1{margin:0;font-size:clamp(38px,5.4vw,68px);line-height:1.04;text-wrap:balance}
+.hero p.l{margin:18px 0 28px;font-size:18px;color:#f1e3d3;max-width:470px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.trust{background:var(--choc2);color:#f6ead9}
+.trust .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px 32px;padding-block:22px}
+.trust b{display:block;font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:26px;color:var(--car2)}
+.shop{padding-block:64px 48px}
+.shop-h{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;margin-bottom:24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{height:44px;padding:0 18px;border-radius:999px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;background:#fff;color:var(--choc);border:1px solid var(--edge);white-space:nowrap;flex:none}
+.chip[aria-pressed=true]{background:var(--choc);color:#fff;border-color:var(--choc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:28px 24px}
+.card{display:flex;flex-direction:column}
+.ph{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:#efe3d4}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.card:hover .ph img{transform:scale(1.04)}
+.tag{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px}
+.card h3{margin:14px 0 2px;font-size:18px;line-height:1.25}
+.card p{margin:0;color:var(--muted);font-size:15px;line-height:1.45;flex:1}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.price{font-weight:700;font-size:17px;white-space:nowrap}
+.add{height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--choc);color:#fff;font:inherit;font-weight:600;font-size:15px;cursor:pointer}
+.add .plus{display:none}
+.toast{margin:20px 0 0;min-height:24px;color:var(--link);font-weight:600}
+.note{font-size:13px;color:#8a7a6c;margin:6px 0 0}
+.kits{background:var(--choc);color:#f6ead9}
+.kits .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;align-items:center;padding-block:64px}
+.kits h2{color:#fff;text-wrap:balance}
+.kl{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:12px}
+.kl li{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #5a3a2a;padding-bottom:12px}
+.kl b{color:#fff}.kl span:last-child{white-space:nowrap;color:var(--car2);font-weight:700}
+.mosaic{display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:1fr 1fr;gap:14px;height:480px}
+.mosaic img{width:100%;height:100%;object-fit:cover;border-radius:14px}
+.mosaic img:first-child{grid-row:1/3}
+.story{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:48px;align-items:center;padding-block:72px}
+.story img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:14px}
+.stores{background:var(--sand)}
+.stores .w{padding-block:64px}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.store{background:#fff;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.store img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.store div{padding:22px 24px 24px;display:flex;flex-direction:column;gap:6px;flex:1}
+.store h3{margin:0;font-size:21px}.store p{margin:0}
+.store a{margin-top:auto;padding-top:10px;font-weight:700}
+.qr{margin-top:24px;background:var(--choc);color:#f6ead9;border-radius:16px;padding:22px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px}
+.qr p{margin:0;flex:1 1 320px}.qr b{color:#fff;font-size:18px}
+.resell{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:40px;align-items:start;padding-block:64px}
+.in{width:100%;height:48px;padding:0 12px;border:1px solid var(--edge);border-radius:10px;font:inherit;font-size:16px;background:#fff;color:var(--choc)}
+.lb{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px}
+.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.insta{background:var(--choc2);color:#f6ead9}
+.insta .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px;align-items:center;padding-block:56px}
+.insta h2{color:#fff;font-size:36px}
+.ig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ig img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+footer{background:var(--night);color:#d8c6b3;font-size:15px}
+footer .w.c{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px;padding-block:48px 28px}
+footer b{display:block;color:#fff;margin-bottom:8px}footer p{margin:0}
+footer a{color:var(--car2);white-space:nowrap}
+.legal{border-top:1px solid #3d2a20;font-size:13px;color:#b9a48f;padding-block:16px 28px}
+.wa{position:fixed;right:20px;bottom:20px;z-index:30;width:56px;height:56px;border-radius:999px;background:#1f9d55;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.bar{display:none}
+@media(max-width:760px){
+.hd{gap:8px;padding-block:8px}.hd nav,.search{display:none}.burger{display:grid}
+.hd .logo{margin-inline:auto}.hd .r{margin-left:0}.ic{border:0}
+.hero{min-height:0;display:block}.hero>img{position:static;height:250px;object-position:62% 50%}.hero .veil{display:none}
+.hero .w{padding-block:24px 28px}.hero h1{font-size:38px}.hero .eb{font-size:15px}.hero p.l{font-size:16px}
+.hero .row{flex-direction:column}.hero .btn{width:100%}
+.trust .w{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;font-size:14px;line-height:1.35}.trust b{font-size:21px}
+.shop{padding-block:36px 28px}
+.chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:0 16px 4px;scrollbar-width:none}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
+.card h3{font-size:15px;flex:1}.card p{display:none}.price{font-size:15px}.tag{top:8px;left:8px;font-size:12px;padding:3px 8px}
+.add{width:44px;padding:0;flex:none}.add .txt{display:none}.add .plus{display:inline}
+.mosaic{height:240px;gap:8px}.kits .w,.story,.resell{padding-block:36px;gap:24px}.stores .w{padding-block:36px}
+.wa{display:none}
+.bar{display:flex;position:sticky;bottom:0;z-index:25;background:#fff;border-top:1px solid var(--line);padding:10px 12px;gap:10px;align-items:center}
+.bar .wa2{flex:none;width:52px;height:52px;border-radius:999px;background:#1f9d55;display:grid;place-items:center}
+.bar .btn{flex:1;height:52px}
+.ig{gap:6px}
+}
+</style>
+</head>
+<body>
+<div class="strip">Enviamos para todo o Brasil · Frete grátis acima de R$ 199 · Embalagem térmica no verão</div>
+<header>
+<div class="w hd">
+<button class="ic burger" type="button" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="logo" href="#inicio" aria-label="Mukli, página inicial"><img src="../img/logo.png" alt="Mukli" style="height:44px;width:auto"></a>
+<nav aria-label="Principal"><a href="#loja">Loja online</a><a href="#kits">Kits e presentes</a><a href="#historia">Nossa história</a><a href="#lojas">Lojas</a><a href="#revenda">Revenda</a></nav>
+<div class="r">
+<label class="search" for="busca"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6b4f3a" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="busca" type="search" placeholder="Buscar produtos"></label>
+<a class="ic" href="checkout.html" aria-label="Ir para o carrinho"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l-1.5 11h-11z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="badge" data-count>0</span></a>
+</div>
+</div>
+<nav class="drawer" id="drawer" aria-label="Menu"><a href="#loja">Loja online</a><a href="#kits">Kits e presentes</a><a href="#historia">Nossa história</a><a href="#lojas">Lojas</a><a href="#revenda">Revenda</a></nav>
+</header>
+
+<section class="hero" id="inicio">
+<img src="../img/hero.jpg" alt="Alfajor Negro, chocolate quente e alfajores Mukli sobre mesa de madeira">
+<div class="veil" aria-hidden="true"></div>
+<div class="w"><div class="t">
+<p class="eb">Receita uruguaia, feita na Serra Gaúcha desde 2012</p>
+<h1>O alfajor da Serra, agora na sua casa</h1>
+<p class="l">Doce de leite importado do Uruguai, chocolate de verdade e o mesmo cuidado das nossas lojas em Gramado e Nova Petrópolis. Peça online e receba em todo o Brasil.</p>
+<div class="row"><a class="btn b-car" href="#loja">Comprar online</a><a class="btn b-ghost" style="color:#fff" href="#lojas">Visitar uma loja</a></div>
+</div></div>
+</section>
+
+<section class="trust"><div class="w">
+<div><b>Doce de leite</b>importado do Uruguai</div>
+<div><b>Desde 2012</b>uma empresa de família</div>
+<div><b>+200 pontos</b>de venda em 131 cidades</div>
+<div><b>PIX e cartão</b>envio para todo o Brasil</div>
+</div></section>
+
+<section class="w shop" id="loja">
+<div class="shop-h">
+<div><h2>Mais pedidos</h2><p class="muted" style="margin:8px 0 0">Os favoritos de quem passa pelas nossas lojas.</p></div>
+<div class="chips" role="group" aria-label="Filtrar por categoria" id="chips"></div>
+</div>
+<div class="grid" id="grid"></div>
+<p class="toast" id="toast" aria-live="polite"></p>
+<p class="note">Preços ilustrativos da proposta. Valores reais a definir com a Mukli.</p>
+</section>
+
+<section class="kits" id="kits"><div class="w">
+<div>
+<h2>Leve a Serra Gaúcha para quem você gosta</h2>
+<p style="margin:14px 0 24px;max-width:460px">Caixas montadas para presentear, com cartão escrito à mão. Para empresas, personalizamos a embalagem com a sua marca.</p>
+<ul class="kl">
+<li><span><b>Kit Degustação</b> · alfajores, bocaditos e drágeas</span><span>R$ 89,90</span></li>
+<li><span><b>Caixa Inverno</b> · chocolate quente, barras e drágeas</span><span>R$ 119,90</span></li>
+<li><span><b>Presentes corporativos</b> · a partir de 20 caixas</span><span>Sob consulta</span></li>
+</ul>
+<div class="row"><a class="btn b-car" href="#loja">Ver kits</a><a class="btn b-ghost" style="color:#fff" href="https://wa.me/5554996443566">Orçamento para empresas</a></div>
+<p style="margin:16px 0 0;font-size:13px;color:#c9b39c">Nomes, conteúdo e preços dos kits são sugestões para validar com a Mukli.</p>
+</div>
+<div class="mosaic">
+<img src="../img/p-pote.jpg" alt="Drágeas Mistas em pote">
+<img src="../img/p-quente.jpg" alt="Chocolate quente Mukli">
+<img src="../img/p-pistache.jpg" alt="Chocolate sabor pistache" style="object-position:50% 30%">
+</div>
+</div></section>
+
+<section class="w story" id="historia">
+<img src="../img/interior.jpg" alt="Interior da loja Mukli com prateleiras de produtos">
+<div>
+<h2 style="text-wrap:balance">Uma família uruguaia na Serra Gaúcha</h2>
+<p style="margin:16px 0 0">Chegamos ao Brasil há mais de 20 anos, trazendo nossas receitas e a paixão por alfajores. Em 2012 nasceu a Mukli, unindo a tradição uruguaia à criatividade brasileira.</p>
+<p style="margin:12px 0 0">Nossos alfajores levam doce de leite importado do Uruguai. Também fazemos chocolates, biscoitos e drágeas com cuidado artesanal e ingredientes selecionados.</p>
+<a href="#historia" style="display:inline-block;margin-top:20px;font-weight:700">Conheça nossa história →</a>
+</div>
+</section>
+
+<section class="stores" id="lojas"><div class="w">
+<h2>Nossas lojas</h2>
+<p class="muted" style="margin:8px 0 28px">Linha completa, cafeteria e chocolate quente. Abertas todos os dias.</p>
+<div class="sg" id="stores"></div>
+<div class="qr">
+<svg aria-hidden="true" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#e7b77c" stroke-width="1.6"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v7M14 20h3"/></svg>
+<p><b>Provou na loja? Peça de novo em casa.</b><br>QR code no balcão e nas embalagens leva direto para a loja online, com cupom da primeira compra.</p>
+</div>
+</div></section>
+
+<section class="w resell" id="revenda">
+<div>
+<h2>Encontre a Mukli perto de você</h2>
+<p class="muted" style="margin:12px 0 20px">Mais de 200 pontos de venda em 131 cidades do Brasil.</p>
+<label class="lb" for="cidade" style="font-size:16px">Sua cidade</label>
+<div class="row"><input class="in" id="cidade" type="text" placeholder="Ex.: Porto Alegre" style="flex:1 1 220px;height:52px;border-radius:12px"><a class="btn b-choc" style="border-radius:12px" href="https://mukli.com.br/site/onde-estamos/">Buscar</a></div>
+</div>
+<form class="box" id="revForm">
+<h3 style="margin:0;font-size:22px">Quero revender Mukli</h3>
+<p class="muted" style="margin:8px 0 18px">Produtos que vendem o ano todo, com material de ponto de venda. Deixe seus dados e o comercial retorna pelo WhatsApp.</p>
+<div class="f2">
+<div><label class="lb" for="rv-nome">Estabelecimento</label><input class="in" id="rv-nome" required></div>
+<div><label class="lb" for="rv-cnpj">CNPJ</label><input class="in" id="rv-cnpj" inputmode="numeric"></div>
+<div><label class="lb" for="rv-cidade">Cidade/UF</label><input class="in" id="rv-cidade" required></div>
+<div><label class="lb" for="rv-tipo">Tipo de negócio</label><select class="in" id="rv-tipo"><option>Café ou padaria</option><option>Empório ou mercado</option><option>Loja de presentes</option><option>Hotel ou pousada</option><option>Outro</option></select></div>
+</div>
+<button class="btn b-car" type="submit" style="margin-top:16px;width:100%;border-radius:12px">Enviar para o comercial</button>
+<p class="note" id="revMsg" aria-live="polite">Na proposta, o envio abre o WhatsApp do comercial com os dados preenchidos.</p>
+</form>
+</section>
+
+<section class="insta"><div class="w">
+<div>
+<h2>@muklioficial</h2>
+<p style="margin:10px 0 20px">33 mil pessoas acompanham nossas novidades, lançamentos e o dia a dia das lojas.</p>
+<a class="btn b-car" style="height:48px" href="https://www.instagram.com/muklioficial">Seguir no Instagram</a>
+</div>
+<div class="ig">
+<img src="../img/loja-gramado.jpg" alt="Loja de Gramado"><img src="../img/p-drageas.jpg" alt="Drágeas Mistas"><img src="../img/p-branco.jpg" alt="Chocolate branco"><img src="../img/p-bocadito.jpg" alt="Bocadito Negro">
+</div>
+</div></section>
+
+<footer>
+<div class="w c">
+<div><p class="serif" style="font-size:30px;color:#fff">Mukli Alfajores</p><p style="margin-top:8px">Alfajores uruguaios e chocolates feitos na Serra Gaúcha.</p></div>
+<div><b>Loja online</b><p>Alfajores · Chocolates · Drágeas · Kits e presentes · Trocas e entregas</p></div>
+<div><b>Atendimento</b><p>SAC (WhatsApp): <a href="https://wa.me/5554999058807">(54) 99905-8807</a></p><p style="margin-top:4px">Comercial e revenda: <a href="https://wa.me/5554996443566">(54) 99644-3566</a></p></div>
+<div><b>Pagamento</b><p>PIX, cartão de crédito em até 3x sem juros e boleto. Site seguro.</p></div>
+</div>
+<div class="w legal">© 2026 Mukli Alfajores · CNPJ a informar · Nova Petrópolis/RS</div>
+</footer>
+
+<a class="wa" href="https://wa.me/5554999058807" aria-label="Falar no WhatsApp"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12z"/><path d="M9 9.5c.3 2 2.5 4.3 4.6 4.8l1.2-1.2 1.7.8-.5 1.6c-3.6.3-7.6-3.5-7.5-7l1.6-.5.8 1.7z"/></svg></a>
+<div class="bar">
+<a class="wa2" href="https://wa.me/5554999058807" aria-label="Falar no WhatsApp"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12z"/><path d="M9 9.5c.3 2 2.5 4.3 4.6 4.8l1.2-1.2 1.7.8-.5 1.6c-3.6.3-7.6-3.5-7.5-7l1.6-.5.8 1.7z"/></svg></a>
+<a class="btn b-choc" href="checkout.html" id="barCart">Ver carrinho</a>
+</div>
+
+<script src="../dados.js"></script>
+<script>
+{
+  const D = window.MUKLI, esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  let cart = Carrinho.ler(), cat = 'todos', busca = '';
+  const $ = id => document.getElementById(id);
+  const paint = () => {
+    const n = Carrinho.qtd(cart);
+    document.querySelectorAll('[data-count]').forEach(e => e.textContent = n);
+    $('barCart').textContent = 'Ver carrinho (' + n + (n === 1 ? ' item)' : ' itens)');
+  };
+  const chips = () => {
+    $('chips').innerHTML = D.categorias.map(([id, l]) => `<button type="button" class="chip" data-cat="${id}" aria-pressed="${id === cat}">${esc(l)}</button>`).join('');
+  };
+  const grid = () => {
+    const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    const q = norm(busca.trim());
+    const list = D.produtos.filter(p => (cat === 'todos' || p.cat === cat) && (!q || norm(p.nome + ' ' + p.desc).includes(q)));
+    $('grid').innerHTML = list.length ? list.map(p => `<article class="card">
+<div class="ph"><img src="../img/${p.img}" alt="${esc(p.nome)}" loading="lazy">${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ''}</div>
+<h3>${esc(p.nome)}</h3><p>${esc(p.desc)}</p>
+<div class="buy"><span class="price">${brl(p.preco)}</span><button type="button" class="add" data-add="${p.id}" aria-label="Adicionar ${esc(p.nome)} ao carrinho"><span class="txt">Adicionar</span><span class="plus" aria-hidden="true">+</span></button></div>
+</article>`).join('') : '<p class="muted">Nenhum produto encontrado.</p>';
+  };
+  $('stores').innerHTML = D.lojas.map(l => `<article class="store"><img src="../img/${l.img}" alt="Loja Mukli ${esc(l.nome)}" loading="lazy">
+<div><h3>${esc(l.nome)}</h3><p class="muted">${esc(l.end)}</p><p><b>${esc(l.horario)}</b> · ${esc(l.extra)}</p><a href="${l.mapa}">Como chegar →</a></div></article>`).join('');
+  $('chips').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (!b) return; cat = b.dataset.cat; chips(); grid(); });
+  $('grid').addEventListener('click', e => {
+    const b = e.target.closest('[data-add]'); if (!b) return;
+    const p = D.produtos.find(x => x.id === b.dataset.add);
+    cart[p.id] = (cart[p.id] || 0) + 1; Carrinho.salvar(cart); paint();
+    $('toast').innerHTML = `${esc(p.nome)} adicionado ao carrinho. <a href="checkout.html">Finalizar compra →</a>`;
+  });
+  $('busca').addEventListener('input', e => { busca = e.target.value; grid(); });
+  const dr = $('drawer'), bg = $('burger');
+  bg.addEventListener('click', () => { const o = dr.classList.toggle('open'); bg.setAttribute('aria-expanded', o); });
+  dr.addEventListener('click', e => { if (e.target.closest('a')) { dr.classList.remove('open'); bg.setAttribute('aria-expanded', 'false'); } });
+  $('revForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = id => $(id).value.trim();
+    const msg = `Olá! Quero revender Mukli.\nEstabelecimento: ${v('rv-nome')}\nCNPJ: ${v('rv-cnpj')}\nCidade: ${v('rv-cidade')}\nTipo: ${v('rv-tipo')}`;
+    const a = document.createElement('a'); a.href = 'https://wa.me/' + D.whatsComercial + '?text=' + encodeURIComponent(msg); a.target = '_blank'; a.rel = 'noopener'; a.click();
+    $('revMsg').textContent = 'Abrimos o WhatsApp do comercial com os seus dados.';
+  });
+  chips(); grid(); paint();
+}
+</script>
+</body>
+</html>
