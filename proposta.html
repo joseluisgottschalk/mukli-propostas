@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mukli Alfajores · Proposta comercial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Mesma identidade da apresentação (index.html): chocolate, creme, caramelo; DM Serif Display + Figtree */
+:root{--choc:#2a160e;--choc2:#3d2216;--car:#c8873a;--car2:#e7b77c;--red:#b5121b;--green:#1d6b3f;--cream:#fffaf4;--sand:#f3e7d8;--line:#eadfd2;--muted:#6b4f3a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--cream);color:var(--choc);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:#8a4b14}
+h1,h2,.serif{font-family:'DM Serif Display',Georgia,serif;font-weight:400}
+h1{font-size:clamp(36px,5.2vw,66px);line-height:1.03;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,44px);line-height:1.06;margin:0 0 12px;text-wrap:balance}
+h3{font-size:20px;line-height:1.25;margin:0}
+p{margin:0}
+.w{width:min(1120px,100% - 32px);margin-inline:auto}
+.lead{font-size:19px;max-width:66ch}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+:focus-visible{outline:2px solid var(--car);outline-offset:2px}
+section{padding:72px 0}
+section.alt{background:var(--sand)}
+.tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--car)}
+
+nav.top{position:sticky;top:0;z-index:20;background:rgba(42,22,14,.96);backdrop-filter:blur(6px)}
+nav.top .w{display:flex;align-items:center;gap:20px;height:56px;overflow-x:auto;scrollbar-width:none}
+nav.top a{color:#f1e3d3;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;flex:none}
+nav.top a:hover{color:var(--car2)}
+nav.top .logo{font-family:'DM Serif Display',Georgia,serif;font-size:24px;font-weight:400;color:#fff;margin-right:8px}
+
+/* Capa */
+.open{background:var(--choc);color:#f6ead9;padding:64px 0 72px}
+.open .eb{color:var(--car2);font-weight:600;margin:0 0 14px}
+.open .lead{color:#f1e3d3;margin-top:18px}
+.offer{margin-top:40px;display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+.price-card{background:var(--cream);color:var(--choc);border-radius:18px;padding:28px 30px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.price-card .was{color:var(--muted);text-decoration:line-through;font-size:20px}
+.price-card .now{font-family:'DM Serif Display',Georgia,serif;font-size:clamp(52px,7vw,76px);line-height:1;margin:4px 0 6px}
+.price-card .parc{font-weight:600}
+.badge{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:13px;border-radius:999px;padding:4px 12px;margin-bottom:12px}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.figs div{background:var(--choc2);border-radius:14px;padding:18px}
+.figs b{display:block;font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:32px;color:var(--car2);line-height:1.1}
+.figs span{font-size:14px;color:#d9c4ac}
+
+/* Simulador */
+.sim{margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
+.ctrl+.ctrl{margin-top:22px}
+.ctrl label{display:flex;justify-content:space-between;font-weight:600}
+.ctrl output{font-weight:700;color:#8a4b14}
+.ctrl input{width:100%;accent-color:var(--car);margin-top:8px}
+.ctrl .hint{font-size:14px;color:var(--muted)}
+.result{background:var(--choc);color:#f6ead9;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.result .big{font-family:'DM Serif Display',Georgia,serif;font-size:clamp(40px,5vw,56px);line-height:1;color:var(--car2)}
+.result .row{display:flex;justify-content:space-between;gap:12px;border-top:1px solid rgba(255,255,255,.12);padding-top:12px}
+.result .row b{color:#fff}
+.note{font-size:14px;color:var(--muted);margin-top:14px}
+
+/* Inclui */
+.incl{margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.incl ul{margin:12px 0 0;padding-left:20px}
+.incl li+li{margin-top:6px}
+.incl .card h3 span{color:var(--car)}
+
+/* Mercado */
+.ranges{margin-top:32px}
+.rg{display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.rg:last-of-type{border-bottom:0}
+.rg .lab b{display:block}
+.rg .lab span{font-size:14px;color:var(--muted)}
+.track{position:relative;height:36px;background:#fff;border:1px solid var(--line);border-radius:10px}
+.band{position:absolute;top:6px;bottom:6px;border-radius:6px;background:#e9d6bd;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;font-size:13px;font-weight:600;color:var(--choc);white-space:nowrap}
+.mk{position:absolute;top:-6px;bottom:-6px;width:3px;border-radius:2px}
+.mk.cheio{background:var(--choc)}
+.mk.case{background:var(--red)}
+.axis{display:grid;grid-template-columns:200px 1fr;gap:16px;margin-top:6px}
+.axis .ticks{position:relative;height:20px;font-size:13px;color:var(--muted)}
+.axis .ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.axis .ticks span:first-child{transform:none}
+.axis .ticks span:last-child{transform:translateX(-100%)}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:14px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+
+table{width:100%;border-collapse:collapse;margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:16px}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--choc);color:#f6ead9;font-weight:600;font-size:14px}
+tr:last-child td{border-bottom:0}
+td.case{font-weight:700;color:var(--red);white-space:nowrap}
+td.num{white-space:nowrap}
+.tablewrap{overflow-x:auto}
+
+/* Investimento */
+.inv{margin-top:32px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.inv .card.hl{border:2px solid var(--choc);position:relative}
+.inv .card .was{color:var(--muted);text-decoration:line-through}
+.inv .card .val{font-family:'DM Serif Display',Georgia,serif;font-size:42px;line-height:1.05;margin:6px 0}
+.inv .card ul{margin:12px 0 0;padding-left:20px;font-size:15px}
+.optb{margin-top:20px;border:1px dashed var(--car);border-radius:16px;padding:22px 24px;background:#fffdf9;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+.optb .val{font-family:'DM Serif Display',Georgia,serif;font-size:32px;white-space:nowrap}
+
+.save{margin-top:20px;background:var(--green);color:#fff;border-radius:16px;padding:20px 24px;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline}
+.save b{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:34px}
+
+/* Troca */
+.give{margin-top:32px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.give .card .n{font-family:'DM Serif Display',Georgia,serif;font-size:40px;line-height:1;color:var(--car)}
+.give .card h3{margin-top:10px}
+.give .card p{margin-top:6px;font-size:15px;color:var(--muted)}
+
+/* Prazo e condições */
+.time{margin-top:32px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.time div{background:#fff;padding:20px;border-right:1px solid var(--line)}
+.time div:last-child{border-right:0;background:var(--choc);color:#f6ead9}
+.time b{display:block;color:var(--car)}
+.time div:last-child b{color:var(--car2)}
+.time p{font-size:15px;margin-top:4px}
+.cond{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cond ul{margin:10px 0 0;padding-left:20px;font-size:16px}
+.cond li+li{margin-top:6px}
+
+.end{background:var(--choc);color:#f6ead9;text-align:center}
+.end .lead{margin:14px auto 0;color:#f1e3d3}
+.btn{display:inline-block;margin-top:26px;background:var(--car);color:var(--choc);font-weight:700;text-decoration:none;padding:14px 26px;border-radius:999px}
+.btn.ghost{background:transparent;color:#f6ead9;border:1.5px solid #8e6a4e;margin-left:10px}
+footer{background:#1c0e08;color:#bfa58b;font-size:14px;padding:26px 0}
+footer a{color:#e7b77c}
+.src{margin-top:10px;font-size:13px;line-height:1.7}
+
+@media (max-width:900px){
+  .offer,.sim,.incl,.cond{grid-template-columns:1fr}
+  .inv{grid-template-columns:1fr}
+  .give{grid-template-columns:1fr 1fr}
+  .time{grid-template-columns:1fr 1fr}
+  .time div:nth-child(2){border-right:0}
+  .time div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .optb{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  section{padding:52px 0}
+  .rg,.axis{grid-template-columns:1fr;gap:8px}
+  .axis .lab{display:none}
+  .give,.time{grid-template-columns:1fr}
+  .time div{border-right:0;border-bottom:1px solid var(--line)}
+  .btn.ghost{margin-left:0}
+  .band{font-size:0;padding:0}
+  table{min-width:640px}
+  .tablewrap{margin-inline:-16px;padding-inline:16px}
+}
+@media print{
+  nav.top{display:none}
+  body{font-size:13px}
+  section{padding:28px 0;break-inside:avoid}
+  .open,.end,.result,.time div:last-child,th,.save{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ctrl input{display:none}
+  .btn{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="Seções"><div class="w">
+  <a class="logo" href="#">Mukli</a>
+  <a href="#oportunidade">Oportunidade</a>
+  <a href="#inclui">O que inclui</a>
+  <a href="#mercado">Mercado</a>
+  <a href="#investimento">Investimento</a>
+  <a href="#troca">Parceria</a>
+  <a href="#prazo">Prazo</a>
+  <a href="index.html">← Apresentação</a>
+</div></nav>
+
+<header class="open"><div class="w">
+  <p class="eb">Mukli Alfajores · Proposta comercial · dezembro de 2026</p>
+  <h1>Site novo e loja online, com condição de primeiro case da Serra</h1>
+  <p class="lead">Queremos que a Mukli seja o projeto que mostramos para as próximas marcas da região. Por isso esta proposta tem um valor bem abaixo do que o mercado cobra, em troca de uma parceria de divulgação.</p>
+
+  <div class="offer">
+    <div class="price-card">
+      <span class="badge">Condição de cliente parceiro</span>
+      <p class="muted">Fase 1 (site novo) + Fase 2 (loja online)</p>
+      <p class="was">De R$ 15.000</p>
+      <p class="now">R$ 8.900</p>
+      <p class="parc">ou 6x de R$ 1.483,33</p>
+      <p class="muted small" style="margin-top:10px">Válida até 31/12/2026. Escopo e contrapartidas descritos abaixo.</p>
+    </div>
+    <div class="figs">
+      <div><b>33 mil</b><span>seguidores no Instagram, sem um link de compra</span></div>
+      <div><b>+200</b><span>pontos de venda em 131 cidades</span></div>
+      <div><b>2 lojas</b><span>em Gramado e Nova Petrópolis, cheias de turistas de todo o Brasil</span></div>
+      <div><b>0</b><span>canais para comprar pela internet hoje</span></div>
+    </div>
+  </div>
+</div></header>
+
+<section id="oportunidade"><div class="w">
+  <span class="tag">A oportunidade</span>
+  <h2>Quanto a loja pode vender: faça a conta</h2>
+  <p class="lead muted">O turista prova o alfajor em Gramado, volta para casa e não tem onde comprar de novo. Ajuste as premissas abaixo para ver o tamanho dessa demanda.</p>
+
+  <div class="sim">
+    <div class="card">
+      <div class="ctrl">
+        <label for="pct">Seguidores que compram por ano <output id="pctO"></output></label>
+        <input id="pct" type="range" min="0.5" max="5" step="0.5" value="1">
+        <p class="hint">Dos 33 mil seguidores do Instagram. Não conta quem conhece a marca pelas lojas e revendedores.</p>
+      </div>
+      <div class="ctrl">
+        <label for="tk">Valor médio do pedido <output id="tkO"></output></label>
+        <input id="tk" type="range" min="80" max="300" step="10" value="150">
+        <p class="hint">Um kit ou uma caixa presente, com frete.</p>
+      </div>
+      <div class="ctrl">
+        <label for="fq">Pedidos por cliente no ano <output id="fqO"></output></label>
+        <input id="fq" type="range" min="1" max="4" step="1" value="1">
+        <p class="hint">Páscoa, Dia das Mães, Natal, inverno.</p>
+      </div>
+    </div>
+    <div class="result" aria-live="polite">
+      <p>Vendas online no primeiro ano</p>
+      <p class="big" id="fat"></p>
+      <div class="row"><span>Pedidos no ano</span><b id="ped"></b></div>
+      <div class="row"><span>Pedidos para cobrir o valor do projeto</span><b id="cob"></b></div>
+      <div class="row"><span>Projeto em relação às vendas do ano</span><b id="rel"></b></div>
+    </div>
+  </div>
+  <p class="note">Simulação para dimensionar a oportunidade, não uma promessa de resultado. "Pedidos para cobrir" compara o valor do projeto com o faturamento dos pedidos, sem descontar custo do produto e frete.</p>
+</div></section>
+
+<section id="inclui" class="alt"><div class="w">
+  <span class="tag">O que está incluído</span>
+  <h2>Duas fases, um site que vende</h2>
+  <p class="lead muted">As telas que você viu na apresentação viram o site de verdade.</p>
+  <div class="incl">
+    <div class="card">
+      <h3><span>Fase 1 ·</span> Site novo</h3>
+      <ul>
+        <li>Site no endereço principal mukli.com.br (hoje fica em /site/)</li>
+        <li>Nova home, história, lojas com mapa e horário, presentes corporativos, revenda e contato</li>
+        <li>Formulário de revenda que chega pronto no WhatsApp do comercial</li>
+        <li>Fotos tratadas e otimizadas, site rápido no celular</li>
+        <li>Google: títulos, descrições, endereços das páginas, dados das lojas no mapa</li>
+        <li>Rodapé completo e botão de WhatsApp em todas as páginas</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span>Fase 2 ·</span> Loja online</h3>
+      <ul>
+        <li>Loja WooCommerce no mesmo site, sem mensalidade de plataforma</li>
+        <li>Cadastro de até 30 produtos e kits, com fotos e descrições</li>
+        <li>PIX e cartão, com desconto no PIX e parcelamento</li>
+        <li>Frete calculado (Correios e transportadoras) e retirada nas lojas</li>
+        <li>Cupom de primeira compra, embalagem para presente, aviso de embalagem térmica</li>
+        <li>Catálogo no Instagram para marcar produtos nos posts</li>
+        <li>QR code para o balcão e as embalagens: "peça de novo em casa"</li>
+        <li>Treinamento da equipe e 30 dias de suporte após o lançamento</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="mercado"><div class="w">
+  <span class="tag">Comparação com o mercado</span>
+  <h2>O que o mercado cobra em 2026</h2>
+  <p class="lead muted">Faixas publicadas por agências e guias de preço brasileiros para um site institucional em WordPress somado a uma loja WooCommerce completa.</p>
+
+  <div class="ranges" id="ranges"></div>
+  <div class="axis"><span class="lab"></span><div class="ticks" id="ticks"></div></div>
+  <div class="legend">
+    <span><i style="background:#e9d6bd"></i>Faixa de mercado (site + loja)</span>
+    <span><i style="background:var(--choc)"></i>Nosso valor cheio: R$ 15.000</span>
+    <span><i style="background:var(--red)"></i>Condição de case: R$ 8.900</span>
+  </div>
+
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Item</th><th>Freelancer</th><th>Agência</th><th>Valor cheio</th><th>Condição de case</th></tr></thead>
+    <tbody>
+      <tr><td><b>Site institucional WordPress</b></td><td class="num">R$ 2.000 – 8.000</td><td class="num">R$ 5.000 – 20.000</td><td class="num">R$ 5.500</td><td class="case" rowspan="2">R$ 8.900<br><span class="small muted" style="font-weight:400">as duas fases</span></td></tr>
+      <tr><td><b>Loja online WooCommerce completa</b><br><span class="small muted">pagamento, frete, cadastro de produtos</span></td><td class="num">R$ 6.000 – 18.000</td><td class="num">R$ 8.000 – 30.000</td><td class="num">R$ 9.500</td></tr>
+      <tr><td><b>Manutenção mensal de loja online</b><br><span class="small muted">atualizações, backup, segurança, ajustes</span></td><td class="num" colspan="2">R$ 350 – 4.000 por mês</td><td class="num">R$ 390/mês</td><td class="case">R$ 290/mês</td></tr>
+      <tr><td><b>Portal do revendedor</b><br><span class="small muted">preço de atacado, pedido mínimo, login</span></td><td class="num" colspan="2">Orçado sob medida; só a licença do plugin custa US$ 129 – 249 por ano</td><td class="num">a partir de R$ 7.000</td><td class="case">20% de desconto</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Valores de referência publicados em 2026; cada fornecedor define o próprio escopo. Fontes no rodapé.</p>
+</div></section>
+
+<section id="investimento" class="alt"><div class="w">
+  <span class="tag">Investimento</span>
+  <h2>Condição de primeiro case</h2>
+  <p class="lead muted">Válida para propostas aceitas até 31/12/2026.</p>
+
+  <div class="inv">
+    <div class="card hl">
+      <span class="badge">Recomendado</span>
+      <h3>Fases 1 + 2</h3>
+      <p class="was">R$ 15.000</p>
+      <p class="val">R$ 8.900</p>
+      <p><b>6x de R$ 1.483,33</b> ou 40% / 30% / 30%</p>
+      <ul>
+        <li>R$ 3.560 para começar</li>
+        <li>R$ 2.670 na entrega do site novo</li>
+        <li>R$ 2.670 com a loja no ar</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Manutenção</h3>
+      <p class="was">R$ 390 por mês</p>
+      <p class="val">R$ 290<span style="font-size:20px">/mês</span></p>
+      <p>Contrato de 12 meses, a partir do lançamento</p>
+      <ul>
+        <li>Atualizações, backup e segurança</li>
+        <li>Até 2 horas de ajustes por mês</li>
+        <li>Troca de banners nas datas fortes</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Fase 3 · Portal do revendedor</h3>
+      <p class="was">&nbsp;</p>
+      <p class="val" style="font-size:32px">a partir de R$ 7.000</p>
+      <p><b>20% de desconto</b> se contratada em até 6 meses do lançamento</p>
+      <ul>
+        <li>Orçamento fechado depois de conhecer como os revendedores pedem hoje</li>
+        <li>Pedidos de atacado sem troca de mensagens</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="save">
+    <span>Economia no primeiro ano</span>
+    <b>R$ 7.300</b>
+    <span>R$ 6.100 no projeto + R$ 1.200 na manutenção</span>
+  </div>
+
+  <div class="optb">
+    <div>
+      <h3>Opção B · Parceria nas vendas</h3>
+      <p class="muted" style="margin-top:6px">Valor de entrada menor e uma participação de <b>3% sobre as vendas da loja online</b> nos primeiros 12 meses, limitada a R$ 6.000. A Mukli corre menos risco, e nós só ganhamos mais se a loja vender.</p>
+    </div>
+    <div style="text-align:right"><p class="val">R$ 5.900</p><p class="small muted">+ 3% das vendas online por 12 meses</p></div>
+  </div>
+</div></section>
+
+<section id="troca"><div class="w">
+  <span class="tag">Parceria</span>
+  <h2>O que a Mukli oferece em troca</h2>
+  <p class="lead muted">O desconto é a contrapartida por usar o projeto como vitrine. Nada disso tem custo para a Mukli.</p>
+  <div class="give">
+    <div class="card"><p class="n">1</p><h3>Depoimento</h3><p>Em texto e em vídeo curto, de 60 a 90 dias depois do lançamento.</p></div>
+    <div class="card"><p class="n">2</p><h3>Uso como case</h3><p>Marca, telas e resultados (como vendas do 1º trimestre e pedidos de outros estados) no nosso portfólio.</p></div>
+    <div class="card"><p class="n">3</p><h3>Crédito e divulgação</h3><p>"Site por…" no rodapé e uma marcação no Instagram no lançamento da loja.</p></div>
+    <div class="card"><p class="n">4</p><h3>Duas indicações</h3><p>De empresas da região que também precisam vender pela internet.</p></div>
+  </div>
+</div></section>
+
+<section id="prazo" class="alt"><div class="w">
+  <span class="tag">Prazo e condições</span>
+  <h2>Loja no ar antes da Páscoa</h2>
+  <p class="lead muted">Cerca de 8 semanas a partir do recebimento dos produtos, preços e acessos. Começando em janeiro, a loja abre em março, a tempo da Páscoa (28/03/2027).</p>
+  <div class="time">
+    <div><b>Semana 1</b><p>Reunião de início, produtos, preços, acessos ao site e às contas de pagamento</p></div>
+    <div><b>Semanas 2 a 3</b><p>Site novo no endereço principal, aprovado pela Mukli</p></div>
+    <div><b>Semanas 4 a 7</b><p>Loja: produtos, pagamento, frete, testes de compra de ponta a ponta</p></div>
+    <div><b>Semana 8</b><p>Lançamento, treinamento da equipe e divulgação no Instagram</p></div>
+  </div>
+  <div class="cond">
+    <div class="card">
+      <h3>Incluído no valor</h3>
+      <ul>
+        <li>Até 30 produtos e kits cadastrados</li>
+        <li>2 rodadas de ajustes por fase</li>
+        <li>1 treinamento para a equipe que vai despachar os pedidos</li>
+        <li>30 dias de suporte após o lançamento</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Pago direto pela Mukli</h3>
+      <ul>
+        <li>Hospedagem do site (cerca de R$ 30 a 150 por mês)</li>
+        <li>Licenças de plugins pagos, se necessários (cerca de US$ 100 a 300 por ano)</li>
+        <li>Taxas do meio de pagamento sobre cada venda</li>
+        <li>Frete e embalagens</li>
+      </ul>
+      <p class="small muted" style="margin-top:10px">Produtos além de 30 e mudanças fora do escopo são orçados à parte.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="end"><div class="w">
+  <h2>Vamos começar a vender online?</h2>
+  <p class="lead">Para aceitar, responda pelo mesmo WhatsApp ou e-mail em que recebeu esta proposta, dizendo a opção escolhida. Marcamos a reunião de início na mesma semana.</p>
+  <a class="btn" href="index.html#telas">Rever as telas</a><a class="btn ghost" href="layouts/home.html">Abrir a nova home</a>
+</div></section>
+
+<footer><div class="w">
+  Proposta comercial para Mukli Alfajores · dezembro de 2026 · válida até 31/12/2026.
+  <p class="src">Referências de mercado:
+    <a href="https://www.freelasemcrise.com.br/quanto-cobrar/criar-loja-virtual">Freelas em Crise · loja virtual</a> ·
+    <a href="https://www.freelasemcrise.com.br/quanto-cobrar/criar-site-wordpress">Freelas em Crise · site WordPress</a> ·
+    <a href="https://vverner.com/conteudo/desenvolvimento-de-loja-virtual-wordpress-2/">Vverner</a> ·
+    <a href="https://w2websites.com/blog/quanto-custa-a-criacao-de-um-site-profissional-2026/">W2 Websites</a> ·
+    <a href="https://weebsites.com.br/blog/quanto-custa-uma-loja-virtual-no-brasil-em-2026-guia-completo-de-precos">Weebs</a> ·
+    <a href="https://pt.wix.com/blog/quanto-custa-manter-um-site">Wix · custo de manutenção</a> ·
+    <a href="https://www.hostinger.com/br/tutoriais/quanto-custa-manter-um-site">Hostinger</a> ·
+    <a href="https://wholesalehelper.io/pt/blog/shopify-b2b-vs-woocommerce-wholesale/">Wholesale Helper · plugins B2B</a>
+  </p>
+</div></footer>
+
+<script>
+{
+  const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+  const $ = id => document.getElementById(id);
+  const PROJETO = 8900, SEGUIDORES = 33000;
+
+  const sim = () => {
+    const pct = +$('pct').value, tk = +$('tk').value, fq = +$('fq').value;
+    $('pctO').textContent = pct.toLocaleString('pt-BR') + '%';
+    $('tkO').textContent = brl(tk);
+    $('fqO').textContent = fq + (fq > 1 ? ' pedidos' : ' pedido');
+    const pedidos = Math.round(SEGUIDORES * pct / 100 * fq), fat = pedidos * tk;
+    $('fat').textContent = brl(fat);
+    $('ped').textContent = pedidos.toLocaleString('pt-BR');
+    $('cob').textContent = Math.ceil(PROJETO / tk).toLocaleString('pt-BR');
+    $('rel').textContent = (PROJETO / fat * 100).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '%';
+  };
+  ['pct', 'tk', 'fq'].forEach(id => $(id).addEventListener('input', sim));
+  sim();
+
+  // Faixas de mercado (site + loja somados), escala de 0 a 50 mil
+  const MAX = 50000, pos = v => (v / MAX * 100) + '%';
+  const faixas = [
+    { nome: 'Freelancer', sub: 'site R$ 2–8 mil + loja R$ 6–18 mil', de: 8000, ate: 26000 },
+    { nome: 'Agência', sub: 'site R$ 5–20 mil + loja R$ 8–30 mil', de: 13000, ate: 50000 }
+  ];
+  $('ranges').innerHTML = faixas.map(f => `
+    <div class="rg">
+      <div class="lab"><b>${f.nome}</b><span>${f.sub}</span></div>
+      <div class="track" role="img" aria-label="${f.nome}: de ${brl(f.de)} a ${brl(f.ate)}${f.ate === MAX ? ' ou mais' : ''}">
+        <div class="band" style="left:${pos(f.de)};width:calc(${pos(f.ate - f.de)})">${brl(f.de)} – ${brl(f.ate)}${f.ate === MAX ? '+' : ''}</div>
+        <span class="mk cheio" style="left:${pos(15000)}" title="Valor cheio R$ 15.000"></span>
+        <span class="mk case" style="left:${pos(8900)}" title="Condição de case R$ 8.900"></span>
+      </div>
+    </div>`).join('');
+  $('ticks').innerHTML = [0, 10000, 20000, 30000, 40000, 50000].map(v =>
+    `<span style="left:${pos(v)}">${v ? (v / 1000) + ' mil' : '0'}</span>`).join('');
+}
+</script>
+</body>
+</html>
